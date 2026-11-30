@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZZZ Guess Who</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="secret-box" id="secret-box">
+      <span class="secret-label">Il tuo Agente:</span>
+      <div class="secret-content" id="secret-content">
+        <span class="secret-placeholder">Tasto destro (o ★) su una carta per sceglierlo</span>
+      </div>
+      <button id="clear-secret-btn" class="btn btn-small hidden" title="Rimuovi selezione">✕</button>
+    </div>
+
+    <div class="controls">
+      <select id="filter-faction" aria-label="Filtra per Fazione">
+        <option value="">Tutte le Fazioni</option>
+      </select>
+
+      <select id="filter-attribute" aria-label="Filtra per Attributo">
+        <option value="">Tutti gli Attributi</option>
+      </select>
+
+      <select id="filter-rank" aria-label="Filtra per Grado">
+        <option value="">Tutti i Gradi</option>
+        <option value="S">Grado S</option>
+        <option value="A">Grado A</option>
+      </select>
+
+      <span class="counter" id="counter">Attivi: 0 / 0</span>
+      <button id="reset-btn" class="btn btn-primary">Reset Tabellone</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="board" id="board"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
