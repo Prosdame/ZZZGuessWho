@@ -8,6 +8,7 @@ const secretContentEl = document.getElementById('secret-content');
 const clearSecretBtn = document.getElementById('clear-secret-btn');
 const filterFactionEl = document.getElementById('filter-faction');
 const filterAttributeEl = document.getElementById('filter-attribute');
+const filterSpecialtyEl = document.getElementById('filter-specialty');
 const filterRankEl = document.getElementById('filter-rank');
 const resetBtn = document.getElementById('reset-btn');
 
@@ -24,8 +25,9 @@ async function init() {
 }
 
 function populateFilters() {
-  const factions = [...new Set(agents.map(a => a.faction))].sort();
-  const attributes = [...new Set(agents.map(a => a.attribute))].sort();
+  const factions = [...new Set(agents.map(a => a.faction).filter(Boolean))].sort();
+  const attributes = [...new Set(agents.map(a => a.attribute).filter(v => v && v !== 'Nessuno'))].sort();
+  const specialties = [...new Set(agents.map(a => a.specialty).filter(v => v && v !== 'Protagonista'))].sort();
 
   factions.forEach(faction => {
     const opt = document.createElement('option');
@@ -40,16 +42,25 @@ function populateFilters() {
     opt.textContent = attr;
     filterAttributeEl.appendChild(opt);
   });
+
+  specialties.forEach(spec => {
+    const opt = document.createElement('option');
+    opt.value = spec;
+    opt.textContent = spec;
+    filterSpecialtyEl.appendChild(opt);
+  });
 }
 
 function getFilteredAgents() {
   const fFaction = filterFactionEl.value;
   const fAttr = filterAttributeEl.value;
+  const fSpec = filterSpecialtyEl.value;
   const fRank = filterRankEl.value;
 
   return agents.filter(agent => {
     if (fFaction && agent.faction !== fFaction) return false;
     if (fAttr && agent.attribute !== fAttr) return false;
+    if (fSpec && agent.specialty !== fSpec) return false;
     if (fRank && agent.rank !== fRank) return false;
     return true;
   });
@@ -57,6 +68,14 @@ function getFilteredAgents() {
 
 function getInitials(name) {
   return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function formatMeta(agent) {
+  if (agent.rank === 'Protagonist') {
+    return `${agent.specialty} • ${agent.faction}`;
+  }
+  const parts = [agent.attribute, agent.specialty].filter(Boolean).join(' • ');
+  return parts || agent.faction;
 }
 
 function renderBoard() {
@@ -86,7 +105,7 @@ function renderBoard() {
 
     const rankBadge = document.createElement('span');
     rankBadge.className = `rank-badge rank-${agent.rank}`;
-    rankBadge.textContent = agent.rank;
+    rankBadge.textContent = agent.rank === 'Protagonist' ? 'MC' : agent.rank;
 
     const pickBtn = document.createElement('button');
     pickBtn.className = 'pick-btn';
@@ -103,15 +122,18 @@ function renderBoard() {
 
     const info = document.createElement('div');
     info.className = 'card-info';
+    const topMeta = formatMeta(agent);
+    const subMeta = agent.rank === 'Protagonist' ? 'Phaethon' : agent.faction;
+
     info.innerHTML = `
       <div class="card-name" title="${agent.name}">${agent.name}</div>
-      <div class="card-meta" title="${agent.attribute} • ${agent.faction}">${agent.attribute} • ${agent.faction}</div>
+      <div class="card-meta" title="${topMeta}">${topMeta}</div>
+      <div class="card-meta" title="${subMeta}">${subMeta}</div>
     `;
 
     card.appendChild(imgWrap);
     card.appendChild(info);
 
-    // Clic sinistro: elimina/ripristina carta
     card.addEventListener('click', () => {
       if (eliminatedIds.has(agent.id)) {
         eliminatedIds.delete(agent.id);
@@ -121,7 +143,6 @@ function renderBoard() {
       renderBoard();
     });
 
-    // Tasto destro: seleziona come tuo personaggio segreto
     card.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       setSecretAgent(agent.id);
@@ -143,7 +164,7 @@ function setSecretAgent(id) {
   } else {
     secretContentEl.innerHTML = `
       <img src="${agent.image}" alt="${agent.name}" onerror="this.style.display='none'">
-      <span>${agent.name} (${agent.attribute} • ${agent.faction})</span>
+      <span>${agent.name} (${agent.faction})</span>
     `;
     clearSecretBtn.classList.remove('hidden');
   }
@@ -162,12 +183,14 @@ resetBtn.addEventListener('click', () => {
   eliminatedIds.clear();
   filterFactionEl.value = '';
   filterAttributeEl.value = '';
+  filterSpecialtyEl.value = '';
   filterRankEl.value = '';
   renderBoard();
 });
 
 filterFactionEl.addEventListener('change', renderBoard);
 filterAttributeEl.addEventListener('change', renderBoard);
+filterSpecialtyEl.addEventListener('change', renderBoard);
 filterRankEl.addEventListener('change', renderBoard);
 
 init();
