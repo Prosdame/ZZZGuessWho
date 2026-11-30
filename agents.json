@@ -1,38 +1,578 @@
 [
-  { "id": "anby", "name": "Anby Demara", "faction": "Cunning Hares", "attribute": "Electric", "rank": "A", "image": "img/anby.webp" },
-  { "id": "billy", "name": "Billy Kid", "faction": "Cunning Hares", "attribute": "Physical", "rank": "A", "image": "img/billy.webp" },
-  { "id": "nicole", "name": "Nicole Demara", "faction": "Cunning Hares", "attribute": "Ether", "rank": "A", "image": "img/nicole.webp" },
-  { "id": "nekomata", "name": "Nekomata", "faction": "Cunning Hares", "attribute": "Physical", "rank": "S", "image": "img/nekomata.webp" },
-  { "id": "soldier11", "name": "Soldier 11", "faction": "Obol Squad", "attribute": "Fire", "rank": "S", "image": "img/soldier11.webp" },
-  { "id": "koleda", "name": "Koleda Belobog", "faction": "Belobog Heavy Industries", "attribute": "Fire", "rank": "S", "image": "img/koleda.webp" },
-  { "id": "ben", "name": "Ben Bigger", "faction": "Belobog Heavy Industries", "attribute": "Fire", "rank": "A", "image": "img/ben.webp" },
-  { "id": "anton", "name": "Anton Ivanov", "faction": "Belobog Heavy Industries", "attribute": "Electric", "rank": "A", "image": "img/anton.webp" },
-  { "id": "grace", "name": "Grace Howard", "faction": "Belobog Heavy Industries", "attribute": "Electric", "rank": "S", "image": "img/grace.webp" },
-  { "id": "lycaon", "name": "Von Lycaon", "faction": "Victoria Housekeeping", "attribute": "Ice", "rank": "S", "image": "img/lycaon.webp" },
-  { "id": "corin", "name": "Corin Wickes", "faction": "Victoria Housekeeping", "attribute": "Physical", "rank": "A", "image": "img/corin.webp" },
-  { "id": "rina", "name": "Rina", "faction": "Victoria Housekeeping", "attribute": "Electric", "rank": "S", "image": "img/rina.webp" },
-  { "id": "ellen", "name": "Ellen Joe", "faction": "Victoria Housekeeping", "attribute": "Ice", "rank": "S", "image": "img/ellen.webp" },
-  { "id": "zhuyuan", "name": "Zhu Yuan", "faction": "Criminal Investigation", "attribute": "Ether", "rank": "S", "image": "img/zhuyuan.webp" },
-  { "id": "qingyi", "name": "Qingyi", "faction": "Criminal Investigation", "attribute": "Electric", "rank": "S", "image": "img/qingyi.webp" },
-  { "id": "janedoe", "name": "Jane Doe", "faction": "Criminal Investigation", "attribute": "Physical", "rank": "S", "image": "img/janedoe.webp" },
-  { "id": "seth", "name": "Seth Lowell", "faction": "Criminal Investigation", "attribute": "Electric", "rank": "A", "image": "img/seth.webp" },
-  { "id": "caesar", "name": "Caesar King", "faction": "Sons of Calydon", "attribute": "Physical", "rank": "S", "image": "img/caesar.webp" },
-  { "id": "burnice", "name": "Burnice White", "faction": "Sons of Calydon", "attribute": "Fire", "rank": "S", "image": "img/burnice.webp" },
-  { "id": "piper", "name": "Piper Wheel", "faction": "Sons of Calydon", "attribute": "Physical", "rank": "A", "image": "img/piper.webp" },
-  { "id": "lucy", "name": "Lucy", "faction": "Sons of Calydon", "attribute": "Fire", "rank": "A", "image": "img/lucy.webp" },
-  { "id": "lighter", "name": "Lighter", "faction": "Sons of Calydon", "attribute": "Fire", "rank": "S", "image": "img/lighter.webp" },
-  { "id": "yanagi", "name": "Tsukishiro Yanagi", "faction": "Section 6", "attribute": "Electric", "rank": "S", "image": "img/yanagi.webp" },
-  { "id": "harumasa", "name": "Asaba Harumasa", "faction": "Section 6", "attribute": "Electric", "rank": "S", "image": "img/harumasa.webp" },
-  { "id": "miyabi", "name": "Hoshimi Miyabi", "faction": "Section 6", "attribute": "Ice", "rank": "S", "image": "img/miyabi.webp" },
-  { "id": "soukaku", "name": "Soukaku", "faction": "Section 6", "attribute": "Ice", "rank": "A", "image": "img/soukaku.webp" },
-  { "id": "astrayao", "name": "Astra Yao", "faction": "Stars of Lyra", "attribute": "Ether", "rank": "S", "image": "img/astrayao.webp" },
-  { "id": "evelyn", "name": "Evelyn Chevalier", "faction": "Stars of Lyra", "attribute": "Fire", "rank": "S", "image": "img/evelyn.webp" },
-  { "id": "ssanby", "name": "Silver Soldier - Anby", "faction": "Obol Squad", "attribute": "Electric", "rank": "S", "image": "img/ssanby.webp" },
-  { "id": "trigger", "name": "Trigger", "faction": "Obol Squad", "attribute": "Electric", "rank": "S", "image": "img/trigger.webp" },
-  { "id": "pulchra", "name": "Pulchra", "faction": "Sons of Calydon", "attribute": "Physical", "rank": "A", "image": "img/pulchra.webp" },
-  { "id": "vivian", "name": "Vivian Banshee", "faction": "Mockingbird", "attribute": "Ether", "rank": "S", "image": "img/vivian.webp" },
-  { "id": "hugo", "name": "Hugo Vlad", "faction": "Mockingbird", "attribute": "Ice", "rank": "S", "image": "img/hugo.webp" },
-  { "id": "yixuan", "name": "Yixuan", "faction": "Yunkui Summit", "attribute": "Ether", "rank": "S", "image": "img/yixuan.webp" },
-  { "id": "jufufu", "name": "Ju Fufu", "faction": "Yunkui Summit", "attribute": "Fire", "rank": "S", "image": "img/jufufu.webp" },
-  { "id": "panyinhu", "name": "Pan Yinhu", "faction": "Yunkui Summit", "attribute": "Physical", "rank": "A", "image": "img/panyinhu.webp" }
+  {
+    "id": "belle",
+    "name": "Belle",
+    "faction": "Random Play",
+    "attribute": "Nessuno",
+    "specialty": "Protagonista",
+    "rank": "Protagonist",
+    "image": "img/belle.webp"
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "faction": "Random Play",
+    "attribute": "Nessuno",
+    "specialty": "Protagonista",
+    "rank": "Protagonist",
+    "image": "img/wise.webp"
+  },
+  {
+    "id": "phoenixreffaella",
+    "name": "Phoenix Reffaella",
+    "faction": "Krampus Compliance Authority",
+    "attribute": "Fire",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/phoenixreffaella.webp"
+  },
+  {
+    "id": "severianlowell",
+    "name": "Severian Lowell",
+    "faction": "Metropolitan Order Division",
+    "attribute": "Wind",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/severianlowell.webp"
+  },
+  {
+    "id": "roxyifritapryce",
+    "name": "Roxy Ifrita Pryce",
+    "faction": "Flint Workshop",
+    "attribute": "Wind",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/roxyifritapryce.webp"
+  },
+  {
+    "id": "claretflint",
+    "name": "Claret Flint",
+    "faction": "Flint Workshop",
+    "attribute": "Electric",
+    "specialty": "Armorer",
+    "rank": "S",
+    "image": "img/claretflint.webp"
+  },
+  {
+    "id": "sigriddelazur",
+    "name": "Sigrid de L'Azur",
+    "faction": "Airspace Patrol Department",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/sigriddelazur.webp"
+  },
+  {
+    "id": "remielledan",
+    "name": "Remielle Dan",
+    "faction": "Covenant of Dayat",
+    "attribute": "Lumiflux",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/remielledan.webp"
+  },
+  {
+    "id": "normahollowell",
+    "name": "Norma Hollowell",
+    "faction": "External Strategy Department",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/normahollowell.webp"
+  },
+  {
+    "id": "pyrois",
+    "name": "Pyrois",
+    "faction": "Phaethon",
+    "attribute": "Ether",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/pyrois.webp"
+  },
+  {
+    "id": "velinaairgid",
+    "name": "Velina Airgid",
+    "faction": "External Strategy Department",
+    "attribute": "Wind",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/velinaairgid.webp"
+  },
+  {
+    "id": "starlightbillykid",
+    "name": "Starlight - Billy Kid",
+    "faction": "Cunning Hares",
+    "attribute": "Physical",
+    "specialty": "Rupture",
+    "rank": "S",
+    "image": "img/starlightbillykid.webp"
+  },
+  {
+    "id": "promeia",
+    "name": "Promeia",
+    "faction": "Krampus Compliance Authority",
+    "attribute": "Ice",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/promeia.webp"
+  },
+  {
+    "id": "cissia",
+    "name": "Cissia",
+    "faction": "Metropolitan Order Division",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/cissia.webp"
+  },
+  {
+    "id": "nangongyu",
+    "name": "Nangong Yu",
+    "faction": "Angels of Delusion",
+    "attribute": "Ether",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/nangongyu.webp"
+  },
+  {
+    "id": "aria",
+    "name": "Aria",
+    "faction": "Angels of Delusion",
+    "attribute": "Ether",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/aria.webp"
+  },
+  {
+    "id": "sunna",
+    "name": "Sunna",
+    "faction": "Angels of Delusion",
+    "attribute": "Physical",
+    "specialty": "Support",
+    "rank": "S",
+    "image": "img/sunna.webp"
+  },
+  {
+    "id": "yeshunguang",
+    "name": "Ye Shunguang",
+    "faction": "Yunkui Summit",
+    "attribute": "Honed Edge",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/yeshunguang.webp"
+  },
+  {
+    "id": "zhao",
+    "name": "Zhao",
+    "faction": "Krampus Compliance Authority",
+    "attribute": "Ice",
+    "specialty": "Defense",
+    "rank": "S",
+    "image": "img/zhao.webp"
+  },
+  {
+    "id": "banyue",
+    "name": "Banyue",
+    "faction": "Krampus Compliance Authority",
+    "attribute": "Fire",
+    "specialty": "Rupture",
+    "rank": "S",
+    "image": "img/banyue.webp"
+  },
+  {
+    "id": "dialyn",
+    "name": "Dialyn",
+    "faction": "Krampus Compliance Authority",
+    "attribute": "Physical",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/dialyn.webp"
+  },
+  {
+    "id": "yidharimurphy",
+    "name": "Yidhari Murphy",
+    "faction": "Spook Shack",
+    "attribute": "Ice",
+    "specialty": "Rupture",
+    "rank": "S",
+    "image": "img/yidharimurphy.webp"
+  },
+  {
+    "id": "komanomanato",
+    "name": "Komano Manato",
+    "faction": "Spook Shack",
+    "attribute": "Fire",
+    "specialty": "Rupture",
+    "rank": "A",
+    "image": "img/komanomanato.webp"
+  },
+  {
+    "id": "luciaelowen",
+    "name": "Lucia Elowen",
+    "faction": "Spook Shack",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "rank": "S",
+    "image": "img/luciaelowen.webp"
+  },
+  {
+    "id": "orphiemagnussonmagus",
+    "name": "Orphie Magnusson & Magus",
+    "faction": "Obol Squad",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/orphiemagnussonmagus.webp"
+  },
+  {
+    "id": "seed",
+    "name": "Seed",
+    "faction": "Obol Squad",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/seed.webp"
+  },
+  {
+    "id": "alicethymefield",
+    "name": "Alice Thymefield",
+    "faction": "Spook Shack",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/alicethymefield.webp"
+  },
+  {
+    "id": "ukinamiyuzuha",
+    "name": "Ukinami Yuzuha",
+    "faction": "Spook Shack",
+    "attribute": "Physical",
+    "specialty": "Support",
+    "rank": "S",
+    "image": "img/ukinamiyuzuha.webp"
+  },
+  {
+    "id": "jufufu",
+    "name": "Ju Fufu",
+    "faction": "Yunkui Summit",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/jufufu.webp"
+  },
+  {
+    "id": "panyinhu",
+    "name": "Pan Yinhu",
+    "faction": "Yunkui Summit",
+    "attribute": "Physical",
+    "specialty": "Defense",
+    "rank": "A",
+    "image": "img/panyinhu.webp"
+  },
+  {
+    "id": "yixuan",
+    "name": "Yixuan",
+    "faction": "Yunkui Summit",
+    "attribute": "Auric Ink",
+    "specialty": "Rupture",
+    "rank": "S",
+    "image": "img/yixuan.webp"
+  },
+  {
+    "id": "hugovlad",
+    "name": "Hugo Vlad",
+    "faction": "Mockingbird",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/hugovlad.webp"
+  },
+  {
+    "id": "vivianbanshee",
+    "name": "Vivian Banshee",
+    "faction": "Mockingbird",
+    "attribute": "Ether",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/vivianbanshee.webp"
+  },
+  {
+    "id": "trigger",
+    "name": "Trigger",
+    "faction": "Obol Squad",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/trigger.webp"
+  },
+  {
+    "id": "pulchrafellini",
+    "name": "Pulchra Fellini",
+    "faction": "Sons of Calydon",
+    "attribute": "Physical",
+    "specialty": "Stun",
+    "rank": "A",
+    "image": "img/pulchrafellini.webp"
+  },
+  {
+    "id": "soldier0anby",
+    "name": "Soldier 0 - Anby",
+    "faction": "Defense Force - Silver Squad",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/soldier0anby.webp"
+  },
+  {
+    "id": "evelynchevalier",
+    "name": "Evelyn Chevalier",
+    "faction": "Stars of Lyra",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/evelynchevalier.webp"
+  },
+  {
+    "id": "astrayao",
+    "name": "Astra Yao",
+    "faction": "Stars of Lyra",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "rank": "S",
+    "image": "img/astrayao.webp"
+  },
+  {
+    "id": "asabaharumasa",
+    "name": "Asaba Harumasa",
+    "faction": "Hollow Special Operations Section 6",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/asabaharumasa.webp"
+  },
+  {
+    "id": "hoshimimiyabi",
+    "name": "Hoshimi Miyabi",
+    "faction": "Hollow Special Operations Section 6",
+    "attribute": "Frost",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/hoshimimiyabi.webp"
+  },
+  {
+    "id": "lighter",
+    "name": "Lighter",
+    "faction": "Sons of Calydon",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/lighter.webp"
+  },
+  {
+    "id": "tsukishiroyanagi",
+    "name": "Tsukishiro Yanagi",
+    "faction": "Hollow Special Operations Section 6",
+    "attribute": "Electric",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/tsukishiroyanagi.webp"
+  },
+  {
+    "id": "burnicewhite",
+    "name": "Burnice White",
+    "faction": "Sons of Calydon",
+    "attribute": "Fire",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/burnicewhite.webp"
+  },
+  {
+    "id": "caesarking",
+    "name": "Caesar King",
+    "faction": "Sons of Calydon",
+    "attribute": "Physical",
+    "specialty": "Defense",
+    "rank": "S",
+    "image": "img/caesarking.webp"
+  },
+  {
+    "id": "janedoe",
+    "name": "Jane Doe",
+    "faction": "Criminal Investigation Special Response Team",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/janedoe.webp"
+  },
+  {
+    "id": "sethlowell",
+    "name": "Seth Lowell",
+    "faction": "Criminal Investigation Special Response Team",
+    "attribute": "Electric",
+    "specialty": "Defense",
+    "rank": "A",
+    "image": "img/sethlowell.webp"
+  },
+  {
+    "id": "qingyi",
+    "name": "Qingyi",
+    "faction": "Criminal Investigation Special Response Team",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/qingyi.webp"
+  },
+  {
+    "id": "zhuyuan",
+    "name": "Zhu Yuan",
+    "faction": "Criminal Investigation Special Response Team",
+    "attribute": "Ether",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/zhuyuan.webp"
+  },
+  {
+    "id": "alexandrinasebastiane",
+    "name": "Alexandrina Sebastiane",
+    "faction": "Victoria Housekeeping Co.",
+    "attribute": "Electric",
+    "specialty": "Support",
+    "rank": "S",
+    "image": "img/alexandrinasebastiane.webp"
+  },
+  {
+    "id": "anbydemara",
+    "name": "Anby Demara",
+    "faction": "Cunning Hares",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "rank": "A",
+    "image": "img/anbydemara.webp"
+  },
+  {
+    "id": "antonivanov",
+    "name": "Anton Ivanov",
+    "faction": "Belobog Heavy Industries",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "rank": "A",
+    "image": "img/antonivanov.webp"
+  },
+  {
+    "id": "benbigger",
+    "name": "Ben Bigger",
+    "faction": "Belobog Heavy Industries",
+    "attribute": "Fire",
+    "specialty": "Defense",
+    "rank": "A",
+    "image": "img/benbigger.webp"
+  },
+  {
+    "id": "billykid",
+    "name": "Billy Kid",
+    "faction": "Cunning Hares",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "rank": "A",
+    "image": "img/billykid.webp"
+  },
+  {
+    "id": "corinwickes",
+    "name": "Corin Wickes",
+    "faction": "Victoria Housekeeping Co.",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "rank": "A",
+    "image": "img/corinwickes.webp"
+  },
+  {
+    "id": "ellenjoe",
+    "name": "Ellen Joe",
+    "faction": "Victoria Housekeeping Co.",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/ellenjoe.webp"
+  },
+  {
+    "id": "gracehoward",
+    "name": "Grace Howard",
+    "faction": "Belobog Heavy Industries",
+    "attribute": "Electric",
+    "specialty": "Anomaly",
+    "rank": "S",
+    "image": "img/gracehoward.webp"
+  },
+  {
+    "id": "koledabelobog",
+    "name": "Koleda Belobog",
+    "faction": "Belobog Heavy Industries",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/koledabelobog.webp"
+  },
+  {
+    "id": "lucianademontefio",
+    "name": "Luciana de Montefio",
+    "faction": "Sons of Calydon",
+    "attribute": "Fire",
+    "specialty": "Support",
+    "rank": "A",
+    "image": "img/lucianademontefio.webp"
+  },
+  {
+    "id": "nekomiyamana",
+    "name": "Nekomiya Mana",
+    "faction": "Cunning Hares",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/nekomiyamana.webp"
+  },
+  {
+    "id": "nicoledemara",
+    "name": "Nicole Demara",
+    "faction": "Cunning Hares",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "rank": "A",
+    "image": "img/nicoledemara.webp"
+  },
+  {
+    "id": "piperwheel",
+    "name": "Piper Wheel",
+    "faction": "Sons of Calydon",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "rank": "A",
+    "image": "img/piperwheel.webp"
+  },
+  {
+    "id": "soldier11",
+    "name": "Soldier 11",
+    "faction": "Obol Squad",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "rank": "S",
+    "image": "img/soldier11.webp"
+  },
+  {
+    "id": "soukaku",
+    "name": "Soukaku",
+    "faction": "Hollow Special Operations Section 6",
+    "attribute": "Ice",
+    "specialty": "Support",
+    "rank": "A",
+    "image": "img/soukaku.webp"
+  },
+  {
+    "id": "vonlycaon",
+    "name": "Von Lycaon",
+    "faction": "Victoria Housekeeping Co.",
+    "attribute": "Ice",
+    "specialty": "Stun",
+    "rank": "S",
+    "image": "img/vonlycaon.webp"
+  }
 ]
