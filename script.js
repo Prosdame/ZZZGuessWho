@@ -1,5 +1,6 @@
 let agents = [];
 let eliminatedIds = new Set();
+let lockedIds = new Set();
 let secretAgentId = null;
 
 const boardEl = document.getElementById('board');
@@ -10,6 +11,7 @@ const filterFactionEl = document.getElementById('filter-faction');
 const filterAttributeEl = document.getElementById('filter-attribute');
 const filterSpecialtyEl = document.getElementById('filter-specialty');
 const filterRankEl = document.getElementById('filter-rank');
+const invertBtn = document.getElementById('invert-btn');
 const resetBtn = document.getElementById('reset-btn');
 
 function normalizeAttribute(attr) {
@@ -99,14 +101,28 @@ function formatMeta(agent) {
   return parts || agent.faction;
 }
 
+function toggleLock(id) {
+  if (lockedIds.has(id)) {
+    lockedIds.delete(id);
+  } else {
+    lockedIds.add(id);
+    eliminatedIds.add(id);
+  }
+  renderBoard();
+}
+
 function renderBoard() {
   const visibleAgents = getFilteredAgents();
   boardEl.innerHTML = '';
 
   visibleAgents.forEach(agent => {
+    const isLocked = lockedIds.has(agent.id);
+    const isEliminated = eliminatedIds.has(agent.id);
+
     const card = document.createElement('div');
     card.className = 'card';
-    if (eliminatedIds.has(agent.id)) card.classList.add('eliminated');
+    if (isEliminated) card.classList.add('eliminated');
+    if (isLocked) card.classList.add('locked');
     if (secretAgentId === agent.id) card.classList.add('is-secret');
 
     const imgWrap = document.createElement('div');
@@ -137,9 +153,19 @@ function renderBoard() {
       setSecretAgent(agent.id);
     });
 
+    const lockBtn = document.createElement('button');
+    lockBtn.className = 'lock-btn';
+    lockBtn.title = isLocked ? 'Sblocca carta' : 'Blocca in oscurato (esclusa da Inverti)';
+    lockBtn.textContent = isLocked ? '🔒' : '🔓';
+    lockBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLock(agent.id);
+    });
+
     imgWrap.appendChild(img);
     imgWrap.appendChild(rankBadge);
     imgWrap.appendChild(pickBtn);
+    imgWrap.appendChild(lockBtn);
 
     const info = document.createElement('div');
     info.className = 'card-info';
@@ -155,7 +181,9 @@ function renderBoard() {
     card.appendChild(imgWrap);
     card.appendChild(info);
 
+    // Clic sinistro: elimina/ripristina carta (ignorato se bloccata)
     card.addEventListener('click', () => {
+      if (lockedIds.has(agent.id)) return;
       if (eliminatedIds.has(agent.id)) {
         eliminatedIds.delete(agent.id);
       } else {
@@ -164,6 +192,15 @@ function renderBoard() {
       renderBoard();
     });
 
+    // Clic centrale (rotellina): blocca/sblocca in oscurato
+    card.addEventListener('auxclick', (e) => {
+      if (e.button === 1) {
+        e.preventDefault();
+        toggleLock(agent.id);
+      }
+    });
+
+    // Tasto destro: seleziona come tuo personaggio segreto
     card.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       setSecretAgent(agent.id);
@@ -195,13 +232,27 @@ function setSecretAgent(id) {
 
 function updateCounter() {
   const activeCount = agents.length - eliminatedIds.size;
-  counterEl.textContent = `Attivi: ${activeCount} / ${agents.length}`;
+  const lockNote = lockedIds.size > 0 ? ` (${lockedIds.size} 🔒)` : '';
+  counterEl.textContent = `Attivi: ${activeCount} / ${agents.length}${lockNote}`;
 }
 
 clearSecretBtn.addEventListener('click', () => setSecretAgent(null));
 
+invertBtn.addEventListener('click', () => {
+  agents.forEach(agent => {
+    if (lockedIds.has(agent.id)) return;
+    if (eliminatedIds.has(agent.id)) {
+      eliminatedIds.delete(agent.id);
+    } else {
+      eliminatedIds.add(agent.id);
+    }
+  });
+  renderBoard();
+});
+
 resetBtn.addEventListener('click', () => {
   eliminatedIds.clear();
+  lockedIds.clear();
   filterFactionEl.value = '';
   filterAttributeEl.value = '';
   filterSpecialtyEl.value = '';
