@@ -12,6 +12,22 @@ const filterSpecialtyEl = document.getElementById('filter-specialty');
 const filterRankEl = document.getElementById('filter-rank');
 const resetBtn = document.getElementById('reset-btn');
 
+function normalizeAttribute(attr) {
+  if (!attr) return attr;
+  const lower = attr.toLowerCase();
+  if (lower === 'auric ink') return 'Ether';
+  if (lower === 'frost') return 'Ice';
+  if (lower === 'honed edge') return 'Physical';
+  return attr;
+}
+
+function matchesAttributeFilter(agentAttr, selectedAttr) {
+  if (!selectedAttr) return true;
+  if (!agentAttr || agentAttr.toLowerCase() === 'nessuno') return false;
+  if (agentAttr.toLowerCase() === 'lumiflux') return true;
+  return normalizeAttribute(agentAttr) === selectedAttr;
+}
+
 async function init() {
   try {
     const response = await fetch('agents.json');
@@ -26,7 +42,12 @@ async function init() {
 
 function populateFilters() {
   const factions = [...new Set(agents.map(a => a.faction).filter(Boolean))].sort();
-  const attributes = [...new Set(agents.map(a => a.attribute).filter(v => v && v !== 'Nessuno'))].sort();
+  const attributes = [...new Set(
+    agents
+      .map(a => a.attribute)
+      .filter(v => v && v.toLowerCase() !== 'nessuno' && v.toLowerCase() !== 'lumiflux')
+      .map(normalizeAttribute)
+  )].sort();
   const specialties = [...new Set(agents.map(a => a.specialty).filter(v => v && v !== 'Protagonista'))].sort();
 
   factions.forEach(faction => {
@@ -59,7 +80,7 @@ function getFilteredAgents() {
 
   return agents.filter(agent => {
     if (fFaction && agent.faction !== fFaction) return false;
-    if (fAttr && agent.attribute !== fAttr) return false;
+    if (!matchesAttributeFilter(agent.attribute, fAttr)) return false;
     if (fSpec && agent.specialty !== fSpec) return false;
     if (fRank && agent.rank !== fRank) return false;
     return true;
