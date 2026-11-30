@@ -4,7 +4,9 @@
   --bg-card: #20232b;
   --border-color: #2e323d;
   --accent: #f5b800;
-  --accent-dim: rgba(245, 184, 0, 0.15);
+  --accent-dim: rgba(245, 184, 0, 0.25);
+  --danger: #ef4444;
+  --danger-dim: rgba(239, 68, 68, 0.2);
   --text-main: #f0f2f5;
   --text-muted: #8b92a5;
   --rank-s: #ffb703;
@@ -146,7 +148,7 @@ select:hover, .btn:hover {
   overflow: hidden;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   display: flex;
   flex-direction: column;
 }
@@ -156,15 +158,26 @@ select:hover, .btn:hover {
   border-color: #555c6e;
 }
 
-.card.is-secret {
-  border-color: var(--accent);
-  box-shadow: 0 0 12px var(--accent-dim);
+.card.eliminated {
+  transform: scale(0.97);
 }
 
-.card.eliminated {
+.card.eliminated .card-img-wrap img,
+.card.eliminated .img-fallback,
+.card.eliminated .rank-badge,
+.card.eliminated .card-info {
   opacity: 0.2;
   filter: grayscale(100%);
-  transform: scale(0.97);
+}
+
+/* Il bordo dorato del personaggio segreto resta sempre al 100% anche se oscurato */
+.card.is-secret {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent), 0 0 14px var(--accent-dim);
+}
+
+.card.locked:not(.is-secret) {
+  border-color: rgba(239, 68, 68, 0.55);
 }
 
 .card-img-wrap {
@@ -182,6 +195,7 @@ select:hover, .btn:hover {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .img-fallback {
@@ -189,6 +203,7 @@ select:hover, .btn:hover {
   font-weight: 800;
   color: var(--text-muted);
   letter-spacing: 0.05em;
+  transition: opacity 0.2s ease;
 }
 
 .rank-badge {
@@ -200,39 +215,62 @@ select:hover, .btn:hover {
   padding: 2px 6px;
   border-radius: 4px;
   background-color: rgba(15, 16, 20, 0.85);
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .rank-S { color: var(--rank-s); border: 1px solid var(--rank-s); }
 .rank-A { color: var(--rank-a); border: 1px solid var(--rank-a); }
 .rank-Protagonist { color: var(--rank-mc); border: 1px solid var(--rank-mc); }
 
-.pick-btn {
+.pick-btn,
+.lock-btn {
   position: absolute;
-  top: 6px;
   right: 6px;
-  background-color: rgba(15, 16, 20, 0.85);
+  background-color: rgba(15, 16, 20, 0.88);
   color: var(--text-muted);
   border: 1px solid var(--border-color);
   border-radius: 4px;
   width: 24px;
   height: 24px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 2;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
-.pick-btn:hover, .card.is-secret .pick-btn {
+.pick-btn {
+  top: 6px;
+}
+
+.lock-btn {
+  bottom: 6px;
+}
+
+.pick-btn:hover,
+.card.is-secret .pick-btn {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+.lock-btn:hover {
+  color: var(--text-main);
+  border-color: var(--danger);
+}
+
+.card.locked .lock-btn {
+  color: #fca5a5;
+  border-color: var(--danger);
+  background-color: rgba(127, 29, 29, 0.9);
 }
 
 .card-info {
   padding: 0.45rem 0.5rem;
   text-align: center;
   background-color: var(--bg-card);
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .card-name {
